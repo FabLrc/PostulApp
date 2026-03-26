@@ -1,0 +1,79 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: postulapp_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postulapp
+      POSTGRES_PASSWORD: postulapp
+      POSTGRES_DB: postulapp
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - postulapp_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postulapp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: postulapp_backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://postulapp:postulapp@postgres:5432/postulapp
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/8000' 2>/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+    networks:
+      - postulapp_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: postulapp_frontend
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      - backend
+    networks:
+      - postulapp_net
+
+  nginx:
+    image: nginx:alpine
+    container_name: postulapp_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+    networks:
+      - postulapp_net
+
+volumes:
+  postgres_data:
+  uploads_data:
+
+networks:
+  postulapp_net:
+    driver: bridge

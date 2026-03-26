@@ -1,0 +1,19 @@
+# Env
+.env
+nginx/ssl/
+
+# Rust
+backend/target/
+backend/.sqlx/
+
+# Node
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Docker volumes
+uploads/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+# Overrides pour le développement local
+services:
+  postgres:
+    ports:
+      - "5432:5432"   # accès direct à la DB en dev
+
+  backend:
+    build:
+      target: development
+    volumes:
+      - ./backend:/app
+      - uploads_data:/app/uploads
+    environment:
+      RUST_LOG: debug
+      APP_BASE_URL: http://localhost
+
+  frontend:
+    build:
+      target: development
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost/api

@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rustc --version)",
+      "Bash(cargo check:*)",
+      "Bash(grep -v \"//.*sqlx\")",
+      "Bash(docker compose:*)",
+      "Bash(docker build:*)",
+      "Bash(curl -s -X POST http://localhost/api/auth/register -H \"Content-Type: application/json\" -d '{\"\"email\"\":\"\"test@test.com\"\",\"\"password\"\":\"\"Test1234!\"\",\"\"display_name\"\":\"\"Test User\"\"}')",
+      "Bash(curl -s -X POST http://localhost/api/auth/register -H \"Content-Type: application/json\" -d \"{\"\"email\"\":\"\"test@test.com\"\",\"\"password\"\":\"\"Test1234\"\",\"\"display_name\"\":\"\"Test User\"\"}\")",
+      "Bash(TOKEN=\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJmMDU3ZjZlZS03NzA2LTRjYWMtYTBjYi1kNmIwOTE0NTdkMWYiLCJleHAiOjE3NzQwMDU3NjIsImlhdCI6MTc3MzkxOTM2MiwidG9rZW5fdHlwZSI6ImFjY2VzcyJ9.pkpCxsgxhYsalyhwwLeH1Fhq3DIMUDXwk8mWK4AxvKs\")",
+      "Bash(__NEW_LINE_3340c28e70789e77__ curl:*)",
+      "Bash(__NEW_LINE_6a800478c0a7b850__ curl:*)",
+      "Bash(curl -s -X POST http://localhost/api/auth/login -H \"Content-Type: application/json\" -d '{\"\"email\"\":\"\"test@test.com\"\",\"\"password\"\":\"\"Test1234\"\"}')",
+      "Bash(ls -la \"c:/Users/hiroc/Documents/ProjetsWeb/PostulApp/frontend/src/app/\\(dashboard\\)/\")",
+      "Bash(docker exec:*)"
+    ]
+  }
+}
