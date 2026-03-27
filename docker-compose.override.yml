@@ -10,6 +10,8 @@ services:
     volumes:
       - ./backend:/app
       - uploads_data:/app/uploads
+      - cargo_cache:/usr/local/cargo/registry
+      - cargo_target:/app/target
     environment:
       RUST_LOG: debug
       APP_BASE_URL: http://localhost
@@ -23,3 +25,7 @@ services:
       - /app/.next
     environment:
       NEXT_PUBLIC_API_URL: http://localhost/api
+
+volumes:
+  cargo_cache:
+  cargo_target:
